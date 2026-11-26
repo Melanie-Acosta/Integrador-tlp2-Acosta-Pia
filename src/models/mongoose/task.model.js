@@ -1,5 +1,7 @@
 // * ARCHIVO A COMPLETAR
 import { Schema, model } from "mongoose";
+import { DataTypes } from "sequelize";
+import { UserModel } from "../sequelize/user.model";
 
 const taskSchema = new Schema(
   {
@@ -13,11 +15,17 @@ const taskSchema = new Schema(
     },
     dueDate: { type: Date },
 
-    // TODO 1: reminder: documento embebido 1:1 (sin `_id`). El campo reminder es un objeto que contiene dos campos propios: date (Date) y type (String).
-
+    // TODO 1: reminder: documento embebido 1:1 (sin `_id`). El campo reminder es un objeto que
+    //  contiene dos campos propios: date (Date) y type (String).
+reimender: { type: Date, type: String},
     // TODO 2: category (ObjectId, obligatorio (`required`), referencia (`ref`) al modelo Category).
-
+category: {
+type: Schema.DataTypes.ObjectId, required: true, ref: { model: Category }
+},
     // TODO 3: owner (ObjectId, obligatorio (`required`), referencia (`ref`) al modelo User).
+    owner: {
+      type: Schema.DataTypes.ObjectId, required: true, ref: { model: UserModel}
+    }
   },
   { timestamps: true, versionKey: false },
 );
