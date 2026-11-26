@@ -27,7 +27,11 @@ const categorySchema = new Schema(
 );
 
 // TODO 2: definir el virtual populate "tasks": tareas cuyo campo category referencia a esta categoría (`ref`, `localField`, `foreignField`).
-
+categorySchema.virtual("tasks", {
+  ref:"category",
+  localField:"_id",
+  foreignField:"category_id"
+})
 const Category = model("Category", categorySchema);
 
 export default Category;
