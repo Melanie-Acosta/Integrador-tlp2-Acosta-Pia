@@ -17,7 +17,9 @@ export const ListModel = sequelize.define(
     }
   },
   {
-    // TODO 2: En las opciones de `ListModel`, activar el borrado lógico (`paranoid`): al eliminar una lista no se borra la fila, solo se completa la columna `deletedAt`.
+    // TODO 2: En las opciones de `ListModel`, activar el borrado lógico (`paranoid`):
+    //  al eliminar una lista no se borra la fila, solo se completa la columna `deletedAt`.
+    paranoid: true,
   },
 );
 
