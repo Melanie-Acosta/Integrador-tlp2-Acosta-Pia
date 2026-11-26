@@ -23,4 +23,12 @@ export const ListModel = sequelize.define(
   },
 );
 
-// TODO 3: Relacionar `UserModel` y `ListModel` (1:N, en ambos sentidos): un usuario tiene muchas listas y cada lista pertenece a un usuario. Alias: `lists` (desde `UserModel`) y `owner` (desde `ListModel`). La relación debe usar el campo `owner_id` de `ListModel` para unirlos.
+// TODO 3: Relacionar `UserModel` y `ListModel` (1:N, en ambos sentidos): un usuario tiene
+//  muchas listas y cada lista pertenece a un usuario. Alias: `lists` (desde `UserModel`) y
+//  `owner` (desde `ListModel`). La relación debe usar el campo `owner_id` de `ListModel` para unirlos.
+UserModel.hasMany(ListModel, {
+  foreignKey:"owner_id", as: "lists"
+});
+ListModel.belongsTo(UserModel,{
+  foreignKey:"owner_id", as:"owner"
+});
