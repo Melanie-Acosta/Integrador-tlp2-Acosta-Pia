@@ -4,7 +4,12 @@ import { sequelize } from "../../config/sequelize.js";
 import { UserModel } from "./user.model.js";
 
 export const ProfileModel = sequelize.define("Profile", {
-  // TODO 1: `user_id`: tipo `INTEGER`, obligatorio (`allowNull`), único (`unique`) y clave foránea (`references`) hacia el `id` del usuario (`UserModel`) dueño del perfil.
+  // TODO 1: `user_id`: tipo `INTEGER`, obligatorio (`allowNull`),
+  //  único (`unique`) y clave foránea (`references`) hacia el `id` del usuario
+  //  (`UserModel`) dueño del perfil.
+  user_id: {
+    type: DataTypes.INTEGER, unique: true, allowNull:false, references: { model: UserModel, key: "id"}
+  },
   // * bio y avatar: ya implementados
   bio: { type: DataTypes.STRING(255), allowNull: true },
   avatar: { type: DataTypes.STRING(255), allowNull: true },
