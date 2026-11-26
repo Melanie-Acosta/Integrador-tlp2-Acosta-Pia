@@ -8,6 +8,7 @@ const userSchema = new Schema(
     email: { type: String, required: true, unique: true, lowercase: true },
 
     // TODO 1: agregar el campo deletedAt para la eliminación lógica (tipo Date, valor por defecto null con `default`).
+    deletedAt: { type: Date, default: null}
   },
   {
     timestamps: true,

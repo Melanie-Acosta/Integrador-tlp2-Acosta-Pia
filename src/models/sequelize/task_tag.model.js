@@ -15,10 +15,10 @@ export const TaskTagModel = sequelize.define(
       allowNull: false,
       references: { model:TaskModel, key:"id"},
     },
-     tag_id: {
+    tag_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      references: { model:Tag, key:"id"},
+      references: { model:TagModel, key:"id"},
     }
   },
   {
