@@ -15,4 +15,14 @@ export const ProfileModel = sequelize.define("Profile", {
   avatar: { type: DataTypes.STRING(255), allowNull: true },
 });
 
-// TODO 2: Relacionar `UserModel` y `ProfileModel` (1:1, en ambos sentidos): un usuario tiene un único perfil y cada perfil pertenece a un usuario. Alias: `profile` (desde `UserModel`) y `user` (desde `ProfileModel`). La relación debe usar el campo `user_id` de `ProfileModel` para unirlos.
+// TODO 2: Relacionar `UserModel` y `ProfileModel` (1:1, en ambos sentidos):
+//  un usuario tiene un único perfil y cada perfil pertenece a un usuario. 
+// Alias: `profile` (desde `UserModel`) y `user` (desde `ProfileModel`).
+//  La relación debe usar el campo `user_id` de `ProfileModel` para unirlos.
+UserModel.hasOne(ProfileModel, {
+  foreignKey: "user_id", as:"profile"
+});
+
+ProfileModel.belongsTo(UserModel, {
+  foreignKey: "user_id", as: "user"
+});
