@@ -25,6 +25,11 @@ const userSchema = new Schema(
 );
 
 // TODO 3: definir el virtual populate "lists": listas cuyo campo owner referencia a este usuario (`ref`, `localField`, `foreignField`).
+userSchema.virtual("lists", {
+  ref: "owner",
+  localField:"_id",
+  foreignField: "user_id"
+});
 
 const User = model("User", userSchema);
 
