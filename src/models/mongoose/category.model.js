@@ -16,9 +16,14 @@ const categorySchema = new Schema(
   },
   {
     timestamps: true,
-    versionKey: false,
+    versionKey: false,},
     // TODO 1: configurar toJSON y toObject para que incluyan los virtuals (`virtuals`).
-  },
+    categorySchema.set("toJSON", {
+      vituals: true,
+    }),
+    categorySchema.set("toObject", {
+      virtuals: true,
+    }),
 );
 
 // TODO 2: definir el virtual populate "tasks": tareas cuyo campo category referencia a esta categoría (`ref`, `localField`, `foreignField`).
